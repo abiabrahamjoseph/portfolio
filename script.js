@@ -495,12 +495,16 @@ function appendTerminalLine(text, className = "") {
 function openTerminal() {
   if (!terminalModal) return;
   terminalModal.hidden = false;
-  if (terminalInput) terminalInput.focus();
+  document.body.classList.add("modal-open");
+  if (terminalInput && hasFinePointer) {
+    terminalInput.focus();
+  }
 }
 
 function closeTerminal() {
   if (!terminalModal) return;
   terminalModal.hidden = true;
+  document.body.classList.remove("modal-open");
 }
 
 function runTerminalCommand(rawCmd) {
@@ -509,7 +513,10 @@ function runTerminalCommand(rawCmd) {
   appendTerminalLine(`# ${cmd}`, "term-cmd");
 
   if (cmd === "clear") {
-    if (terminalOutput) terminalOutput.innerHTML = "";
+    if (terminalOutput) {
+      terminalOutput.innerHTML = "";
+      appendTerminalLine('Terminal cleared. Tap a command below or type "help".', "term-accent");
+    }
     return;
   }
   if (cmd === "exit") {
@@ -552,7 +559,7 @@ document.querySelectorAll(".term-chip").forEach((chip) => {
   chip.addEventListener("click", () => {
     if (chip.dataset.cmd) {
       runTerminalCommand(chip.dataset.cmd);
-      if (terminalInput) terminalInput.focus();
+      if (terminalInput && hasFinePointer) terminalInput.focus();
     }
   });
 });
@@ -572,7 +579,7 @@ if (canvas) {
   const particles = [];
   const ripples = [];
   const pointer = { x: null, y: null };
-  const palette = ["99, 102, 241", "14, 165, 233", "236, 72, 153"];
+  const palette = ["99, 102, 241", "100, 116, 139"];
 
   function getParticleCount() {
     return window.innerWidth < 640 ? 34 : 62;
@@ -602,7 +609,7 @@ if (canvas) {
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
     const y = clientY - rect.top;
-    ripples.push({ x, y, radius: 10, alpha: 0.75 });
+    ripples.push({ x, y, radius: 10, alpha: 0.42 });
 
     particles.forEach((p) => {
       const dx = p.x - x;
@@ -671,8 +678,8 @@ if (canvas) {
       wave.alpha *= 0.94;
       ctx.beginPath();
       ctx.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(14, 165, 233, ${wave.alpha})`;
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = `rgba(99, 102, 241, ${wave.alpha})`;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
       if (wave.alpha < 0.03) ripples.splice(r, 1);
     }
@@ -703,15 +710,15 @@ if (canvas) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(14, 165, 233, ${0.46 * (1 - dist / 210)})`;
-          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = `rgba(99, 102, 241, ${0.24 * (1 - dist / 210)})`;
+          ctx.lineWidth = 1.1;
           ctx.stroke();
         }
       }
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.color}, 0.68)`;
+      ctx.fillStyle = `rgba(${p.color}, 0.38)`;
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j += 1) {
@@ -721,8 +728,8 @@ if (canvas) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(99, 102, 241, ${0.26 * (1 - dist / 155)})`;
-          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = `rgba(100, 116, 139, ${0.15 * (1 - dist / 155)})`;
+          ctx.lineWidth = 1;
           ctx.stroke();
         }
       }

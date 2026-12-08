@@ -525,7 +525,6 @@
               <h3>Location</h3>
               <p>Kochi, Kerala</p>
             </div>
-            <button type="button" class="copy-btn" data-copy="Kochi, Kerala, India">Copy Location</button>
           </div>
         </div>
       </div>
@@ -588,14 +587,16 @@
         <button type="button" class="terminal-close" id="terminalClose" aria-label="Close terminal">&times;</button>
       </div>
       <div class="terminal-body" id="terminalOutput">
-        <p class="term-line term-accent">Interactive IT Profile Shell — type or click a command below:</p>
-        <div class="term-chips">
-          <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
-          <button type="button" class="term-chip" data-cmd="skills">skills</button>
-          <button type="button" class="term-chip" data-cmd="experience">experience</button>
-          <button type="button" class="term-chip" data-cmd="contact">contact</button>
-          <button type="button" class="term-chip" data-cmd="clear">clear</button>
-        </div>
+        <p class="term-line term-accent">Interactive IT Profile Shell — tap a command below or type &quot;help&quot;:</p>
+      </div>
+      <div class="term-chips" role="toolbar" aria-label="Quick terminal commands">
+        <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+        <button type="button" class="term-chip" data-cmd="skills">skills</button>
+        <button type="button" class="term-chip" data-cmd="experience">experience</button>
+        <button type="button" class="term-chip" data-cmd="certifications">certs</button>
+        <button type="button" class="term-chip" data-cmd="contact">contact</button>
+        <button type="button" class="term-chip" data-cmd="theme">theme</button>
+        <button type="button" class="term-chip" data-cmd="clear">clear</button>
       </div>
       <form class="terminal-input-row" id="terminalForm">
         <span class="term-prompt" aria-hidden="true">#</span>
@@ -603,9 +604,10 @@
           type="text"
           id="terminalInput"
           autocomplete="off"
-          placeholder="Type help, whoami, skills, experience, contact..."
+          placeholder="Type command or tap above..."
           aria-label="Terminal command input"
         />
+        <button type="submit" class="term-run-btn">Run</button>
       </form>
     </div>
   </div>
